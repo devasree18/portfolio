@@ -31,7 +31,7 @@ export function Preloader() {
             className="flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-[#9298A3] uppercase"
           >
             <span className="h-2 w-2 rounded-full bg-[#C5FF4A] animate-pulse" />
-            <span>INDERASH.M // INIT</span>
+            <span>DEVA SREE.M // INIT</span>
           </motion.div>
         </motion.div>
       )}

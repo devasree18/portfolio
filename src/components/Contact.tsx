@@ -107,7 +107,7 @@ export function Contact() {
     // No backend endpoint configured: open pre-filled mailto honestly instead of faking submission
     const mailtoSubject = encodeURIComponent(form.subject.trim());
     const mailtoBody = encodeURIComponent(
-      `Hi Inderash,\n\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+      `Hi Deva Sree,\n\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
     );
     window.location.href = `mailto:${personalData.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
     setStatus({

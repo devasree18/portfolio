@@ -9,9 +9,9 @@ export function Journey() {
     <section id="journey" className="relative border-t border-white/6 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 / Journey & Education"
-          heading="ACADEMIC & ENGINEERING TIMELINE."
-          description="Verified academic foundation and technical milestones shaping my full-stack engineering journey."
+          eyebrow="04 / Experience & Education"
+          heading="INTERNSHIPS & ACADEMIC TIMELINE."
+          description="Industry internship experience and academic foundation in Computer Science and Data Analytics."
         />
 
         <div className="relative ml-3 border-l border-white/12 pl-7 sm:ml-4 sm:pl-10 space-y-10">

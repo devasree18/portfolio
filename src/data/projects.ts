@@ -3,80 +3,100 @@ export interface Project {
   number: string;
   title: string;
   subtitle: string;
+  period: string;
   category: string;
   description: string;
   technologies: string[];
   highlights: string[];
   architecture: string;
-  githubUrl: string; // Leave empty until real repository URL is provided
-  liveUrl: string; // Leave empty until real live URL is provided
+  githubUrl: string;
+  liveUrl: string;
   accent: 'lime' | 'violet';
 }
 
 export const projectsData: Project[] = [
   {
-    id: 'humanhub',
+    id: 'smart-radar',
     number: '01',
-    title: 'HumanHub',
-    subtitle: 'AI-Free Social Platform',
-    category: 'Full-Stack Web Application',
+    title: 'Smart Radar Detection & Alert System',
+    subtitle: 'IoT Real-Time Object Monitoring',
+    period: '09/2026 – Present',
+    category: 'IoT & Real-Time Systems',
     description:
-      'A social platform designed to enable user engagement through secure authentication, dynamic posting and commenting.',
-    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JWT'],
+      'Built an IoT-based radar monitoring system for real-time object detection and alert signaling.',
+    technologies: ['IoT', 'Sensors', 'Real-Time Monitoring', 'Alert System'],
     highlights: [
-      'JWT-based authentication',
-      'React Context API for global state management',
-      'Backend API routing',
-      'Dynamic posts and comments',
-      'Full-stack application architecture',
+      'Real-time object detection pipeline',
+      'Automated proximity alert triggers',
+      'Live monitoring interface',
     ],
     architecture:
-      'Client built with React.js and Context API communicating with an Express.js REST API layer, protected by stateless JWT middleware and backed by MongoDB collections for users, posts, and comments.',
-    githubUrl: '',
+      'Sensor-driven IoT hardware stream paired with a real-time detection and alert monitoring layer.',
+    githubUrl: 'https://github.com/devasree18',
     liveUrl: '',
     accent: 'lime',
   },
   {
-    id: 'blue-carbon',
+    id: 'hospital-management',
     number: '02',
-    title: 'Blockchain-Based Blue Carbon Platform',
-    subtitle: 'Decentralized Carbon Credit Auditing',
-    category: 'Web3 & Environmental Tech',
+    title: 'Hospital Management System',
+    subtitle: 'Full-Stack Administrative Platform',
+    period: '03/2026 – 05/2026',
+    category: 'Full-Stack Web App',
     description:
-      'A decentralized platform designed for transparent and immutable tracking and auditing of ocean-sequestered carbon credits.',
-    technologies: ['Solidity', 'Web3.js / Ethers.js', 'React.js', 'Node.js', 'Tailwind CSS', 'Hardhat'],
+      'Developed a full-stack hospital management system for managing patient administrative workflows.',
+    technologies: ['React.js', 'REST APIs', 'SQL / MongoDB', 'JavaScript'],
     highlights: [
-      'Blockchain-based tracking',
-      'Immutable transaction records',
-      'Smart contract integration',
-      'React-based data dashboard',
-      'Environmental metric visualization',
+      'Patient administrative workflow management',
+      'Streamlined record organization',
+      'Full-stack frontend and database integration',
     ],
     architecture:
-      'Solidity smart contracts compiled and tested with Hardhat, connected to a React.js dashboard via Ethers.js / Web3.js and supported by Node.js services for transparent carbon credit verification.',
-    githubUrl: '',
+      'Modular frontend connected to RESTful backend endpoints for structured patient and administrative record operations.',
+    githubUrl: 'https://github.com/devasree18',
     liveUrl: '',
     accent: 'violet',
   },
   {
-    id: 'personal-portfolio',
+    id: 'student-analytics',
     number: '03',
-    title: 'Personal Portfolio',
-    subtitle: 'Engineering Identity & Architecture Showcase',
-    category: 'Frontend Engineering',
+    title: 'Advanced Student Analytics Dashboard',
+    subtitle: 'Interactive Data Visualization',
+    period: '01/2026 – 02/2026',
+    category: 'Data Analytics & UI',
     description:
-      'A high-performance single-page portfolio showcasing project architecture, technical capabilities and development workflows.',
-    technologies: ['React.js', 'Tailwind CSS', 'Vite', 'Vercel'],
+      'Dashboard for student records using interactive visualizations and database integration.',
+    technologies: ['Python', 'Flask', 'SQL', 'HTML / CSS', 'JavaScript'],
     highlights: [
-      'Modular component architecture',
-      'Responsive design',
-      'Optimized asset bundling',
-      'Deployment using Vercel',
+      'Interactive student record visualizations',
+      'Database-backed analytics queries',
+      'Clean UI/UX for academic insights',
     ],
     architecture:
-      'Built on React.js, TypeScript, Vite, and Tailwind CSS with centralized data modules, accessible motion primitives, and chunked production builds configured for Vercel.',
-    githubUrl: '',
+      'Database-integrated analytics backend serving structured student metrics to an interactive dashboard UI.',
+    githubUrl: 'https://github.com/devasree18',
     liveUrl: '',
     accent: 'lime',
+  },
+  {
+    id: 'college-management',
+    number: '04',
+    title: 'College Management System',
+    subtitle: 'Role-Based Academic Workflows',
+    period: '10/2025 – 12/2025',
+    category: 'Full-Stack Web App',
+    description:
+      'Role-based full-stack web application for managing academic workflows.',
+    technologies: ['MERN / Web Stack', 'REST APIs', 'MongoDB', 'JavaScript'],
+    highlights: [
+      'Role-based access and workflow separation',
+      'Academic record and process management',
+      'Full-stack CRUD and API architecture',
+    ],
+    architecture:
+      'Role-scoped full-stack web application managing academic entities across frontend views, REST APIs, and database collections.',
+    githubUrl: 'https://github.com/devasree18',
+    liveUrl: '',
+    accent: 'violet',
   },
 ];

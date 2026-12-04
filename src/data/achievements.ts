@@ -9,36 +9,52 @@ export interface AchievementItem {
 
 export const achievementsData: AchievementItem[] = [
   {
-    id: 'odoo-hackathon',
+    id: 'future-6-hackathon',
     kind: 'Achievement',
-    title: 'Odoo National-Level Hackathon — Finalist',
-    issuer: 'Odoo India',
-    detail: 'Selected as a national finalist in Gujarat, competing on end-to-end software problem-solving and rapid product execution.',
-    tag: 'Gujarat • National Finalist',
+    title: 'Future 6.0 Hackathon — Runner-Up',
+    issuer: 'Hackathon',
+    detail: 'Secured Runner-Up position competing in rapid prototyping, problem-solving, and team execution.',
+    tag: 'Runner-Up',
   },
   {
-    id: 'sih-prequalifier',
+    id: 'freecodecamp-rwd',
+    kind: 'Certification',
+    title: 'Responsive Web Design Certification',
+    issuer: 'FreeCodeCamp',
+    detail: 'Completed comprehensive training in semantic HTML, modern CSS, flexbox, grid, and accessible responsive layouts.',
+    tag: 'Verified Certification',
+  },
+  {
+    id: '24hr-hackathon',
     kind: 'Achievement',
-    title: 'Smart India Hackathon — Institutional Pre-Qualifier',
-    issuer: 'Smart India Hackathon',
-    detail: 'Qualified at the institutional level with a Blockchain Audit System designed for transparent and immutable record verification.',
-    tag: 'Blockchain Audit System',
+    title: '24-Hour Hackathon Participation',
+    issuer: 'Hackathon',
+    detail: 'Collaborated in a 24-hour sprint to ideate, build, and present a working software prototype.',
+    tag: 'Rapid Prototyping',
   },
   {
-    id: 'hackerrank-fullstack',
+    id: 'ai-chatgpt-workshop',
     kind: 'Certification',
-    title: 'Full-Stack Web Development Certification',
-    issuer: 'HackerRank',
-    detail: 'Verified proficiency across frontend, backend, and full-stack web application development fundamentals.',
-    tag: 'Verified Skill',
+    title: 'AI Tools & ChatGPT Workshop Completion',
+    issuer: 'Workshop',
+    detail: 'Completed hands-on training on integrating AI tools and prompt workflows into modern software tasks.',
+    tag: 'AI-Integrated Workflows',
   },
   {
-    id: 'hackerrank-sql',
+    id: 'public-speaking',
     kind: 'Certification',
-    title: 'SQL Skill Certification',
-    issuer: 'HackerRank',
-    detail: 'Validated relational database querying, joins, aggregations, and structured data analysis skills.',
-    tag: 'Verified Skill',
+    title: 'Public Speaking Certification',
+    issuer: 'Certification',
+    detail: 'Certified in structured presentation, clear communication, and stage confidence.',
+    tag: 'Communication',
+  },
+  {
+    id: 'zonal-hockey',
+    kind: 'Achievement',
+    title: 'Zonal Level Hockey & Technical Quiz',
+    issuer: 'Sports & Academics',
+    detail: 'Represented school in hockey at zonal level competitions and participated in technical quizzes.',
+    tag: 'Team Sports & Quiz',
   },
 ];
 
@@ -51,38 +67,38 @@ export interface EngineeringQuality {
 
 export const engineeringQualities: EngineeringQuality[] = [
   {
-    id: 'leadership',
+    id: 'problem-solving',
     number: '01',
-    title: 'Leadership & Ownership',
+    title: 'Problem-Solving Abilities',
     description:
-      'Taking responsibility for the full lifecycle of a feature—from clarifying requirements and designing architecture to shipping and debugging.',
+      'Breaking complex full-stack and analytics requirements into structured, testable engineering steps.',
   },
   {
-    id: 'collaboration',
+    id: 'leadership',
     number: '02',
-    title: 'Team Collaboration',
+    title: 'Leadership Acumen',
     description:
-      'Working smoothly across frontend, backend, and design boundaries during hackathons and team builds with clean Git workflows.',
+      'Taking ownership across internships, hackathons, and zonal team sports with calm accountability.',
+  },
+  {
+    id: 'time-management',
+    number: '03',
+    title: 'Strategic Time Management',
+    description:
+      'Balancing academic studies, paid internships, and project deadlines without compromising quality.',
   },
   {
     id: 'communication',
-    number: '03',
-    title: 'Clear Communication',
-    description:
-      'Explaining technical trade-offs, API contracts, and system decisions concisely so teams stay aligned and move faster.',
-  },
-  {
-    id: 'adaptability',
     number: '04',
-    title: 'Adaptability',
+    title: 'Communication Skills',
     description:
-      'Picking up new frameworks, databases, or blockchain tooling quickly when the problem domain demands a different stack.',
+      'Backed by Public Speaking certification—communicating technical ideas clearly across teams.',
   },
   {
-    id: 'problem-solving',
+    id: 'project-management',
     number: '05',
-    title: 'Problem-Solving',
+    title: 'Project Management',
     description:
-      'Breaking ambiguous challenges into structured, testable engineering steps focused on reliability and real user value.',
+      'Coordinating milestones from UI/UX design through backend APIs, database integration, and deployment.',
   },
 ];

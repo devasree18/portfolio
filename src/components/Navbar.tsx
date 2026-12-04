@@ -62,7 +62,7 @@ export function Navbar({ onResumeClick }: NavbarProps) {
           className="group flex items-center gap-2.5 font-display text-base font-bold tracking-wider text-[#F5F5F5] sm:text-lg"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#15181E] font-mono text-xs text-[#C5FF4A] transition group-hover:border-[#C5FF4A]/50">
-            IM
+            {personalData.initials}
           </span>
           <span>{personalData.shortName}</span>
         </a>

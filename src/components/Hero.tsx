@@ -13,26 +13,27 @@ type TerminalCommand = 'whoami' | 'stack' | 'projects' | 'status';
 
 const TERMINAL_OUTPUTS: Record<TerminalCommand, string[]> = {
   whoami: [
-    'name: INDERASH M',
-    'role: Full-Stack Developer & Software Engineer',
+    'name: DEVA SREE M',
+    'role: Full Stack Developer (MERN Stack)',
     'location: Coimbatore, Tamil Nadu, India',
-    'education: B.Sc. CS with Data Analytics @ KPRCAS',
+    'education: B.Sc CS & Data Analytics @ KPRCAS (CGPA 7.2)',
   ],
   stack: [
-    'languages: JavaScript (ES6+), Java, Python, SQL',
-    'frontend:  React.js, Tailwind CSS, Vite',
-    'backend:   Node.js, Express.js, REST, JWT',
-    'databases: MongoDB, MySQL, PostgreSQL, Supabase',
+    'languages: Python, Java, C, JavaScript',
+    'frontend:  HTML, CSS, React.js, Responsive Design',
+    'backend:   MERN Stack, Flask, REST APIs',
+    'databases: SQL, MongoDB | Tools: Git, GitHub, Render',
   ],
   projects: [
-    '01. HumanHub — AI-Free Social Platform (MERN + JWT)',
-    '02. Blue Carbon Platform — Blockchain Audit (Solidity)',
-    '03. Personal Portfolio — React + Vite + Vercel',
+    '01. Smart Radar Detection & Alert System (IoT)',
+    '02. Hospital Management System (Full-Stack)',
+    '03. Advanced Student Analytics Dashboard',
+    '04. College Management System (Role-Based)',
   ],
   status: [
     'status: OPEN TO OPPORTUNITIES',
-    'focus:  Scalable Web Apps & Backend Systems',
-    'email:  minderash@gmail.com',
+    'internships: SHNOOR Int. LLC, SaiKet, Hazhtech',
+    'email:  devasree536@gmail.com',
   ],
 };
 
@@ -168,7 +169,7 @@ export function Hero({ onResumeClick }: HeroProps) {
                 </div>
                 <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#9298A3]">
                   <Terminal className="h-3 w-3 text-[#C5FF4A]" />
-                  <span>inderash@dev:~</span>
+                  <span>{personalData.terminalHandle}</span>
                 </div>
               </div>
 
