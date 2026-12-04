@@ -54,10 +54,10 @@ export function CustomCursor() {
     >
       <motion.div
         animate={{
-          width: isHoveringInteractive ? 40 : 22,
-          height: isHoveringInteractive ? 40 : 22,
-          borderColor: isHoveringInteractive ? '#C5FF4A' : 'rgba(245, 245, 245, 0.35)',
-          backgroundColor: isHoveringInteractive ? 'rgba(197, 255, 74, 0.08)' : 'transparent',
+          width: isHoveringInteractive ? 42 : 22,
+          height: isHoveringInteractive ? 42 : 22,
+          borderColor: isHoveringInteractive ? 'var(--text-ink)' : 'var(--border-strong)',
+          backgroundColor: isHoveringInteractive ? 'rgba(197, 255, 74, 0.22)' : 'transparent',
         }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
         className="rounded-full border"

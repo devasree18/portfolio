@@ -1,18 +1,19 @@
 import { motion } from 'framer-motion';
-import { Code2, Cpu, Layers, Compass } from 'lucide-react';
+import { Code2, Cpu, Layers, Trophy } from 'lucide-react';
 import { personalData } from '../data/personal';
 import { SectionHeader } from './SectionHeader';
 import { staggerContainer, staggerItem, fadeUpVariant, viewportOnce } from '../animations/variants';
 
-const HIGHLIGHT_ICONS = [Layers, Compass, Cpu, Code2];
+const HIGHLIGHT_ICONS = [Layers, Code2, Cpu, Trophy];
 
 export function About() {
   return (
-    <section id="about" className="relative border-t border-white/6 bg-[#101216]/60 py-20 sm:py-28">
+    <section id="about" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="01 / About Me"
-          heading={personalData.about.heading}
+          heading="Beyond the"
+          italicWord="Code."
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -27,23 +28,23 @@ export function About() {
             {personalData.about.paragraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-base leading-relaxed text-[#9298A3] sm:text-lg"
+                className="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
               >
                 {paragraph}
               </p>
             ))}
 
-            <div className="rounded-2xl border border-white/10 bg-[#15181E] p-5 sm:p-6">
-              <div className="font-mono text-xs tracking-wider text-[#C5FF4A] uppercase">
-                Engineering Philosophy
+            <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-sm">
+              <div className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
+                Core Focus
               </div>
-              <p className="mt-2 font-display text-lg font-semibold text-[#F5F5F5] sm:text-xl">
-                &ldquo;I don&apos;t just write code. I design, engineer and build complete digital products.&rdquo;
+              <p className="mt-2 font-serif-editorial text-2xl text-[var(--text-ink)] sm:text-3xl leading-snug">
+                &ldquo;Turning complex data and ideas into <span className="italic text-[var(--text-muted)]">clean, scalable</span> digital products.&rdquo;
               </p>
             </div>
           </motion.div>
 
-          {/* Highlight Grid */}
+          {/* Highlight Bento Grid */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -57,15 +58,15 @@ export function About() {
                 <motion.div
                   key={item.title}
                   variants={staggerItem}
-                  className="group rounded-2xl border border-white/8 bg-[#15181E] p-5 transition duration-300 hover:border-[#C5FF4A]/35"
+                  className="group rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition duration-300 hover:border-[var(--border-strong)] hover:-translate-y-1 shadow-sm"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101216] text-[#C5FF4A] transition group-hover:bg-[#C5FF4A] group-hover:text-[#08090B]">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)] transition group-hover:bg-[var(--accent-pill)] group-hover:text-[var(--accent-pill-text)]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-[#F5F5F5]">
+                  <h3 className="font-display text-base font-bold text-[var(--text-ink)]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#9298A3]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {item.description}
                   </p>
                 </motion.div>

@@ -11,7 +11,7 @@ export function Preloader() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 550);
+    const timer = window.setTimeout(() => setVisible(false), 450);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -21,17 +21,17 @@ export function Preloader() {
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: EASE_PREMIUM } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#08090B]"
+          exit={{ opacity: 0, transition: { duration: 0.3, ease: EASE_PREMIUM } }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg-canvas)]"
         >
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-            className="flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-[#9298A3] uppercase"
+            transition={{ duration: 0.25, ease: EASE_PREMIUM }}
+            className="flex items-center gap-3 font-mono text-xs tracking-[0.24em] text-[var(--text-muted)] uppercase"
           >
-            <span className="h-2 w-2 rounded-full bg-[#C5FF4A] animate-pulse" />
-            <span>DEVA SREE.M // INIT</span>
+            <span className="h-2 w-2 rounded-full bg-[var(--accent-highlight)] ring-1 ring-[var(--text-ink)]" />
+            <span>DEVA SREE M // PORTFOLIO</span>
           </motion.div>
         </motion.div>
       )}

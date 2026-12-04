@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { personalData } from '../data/personal';
 import { EASE_PREMIUM } from '../animations/variants';
@@ -10,22 +10,24 @@ export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'journey', label: 'Experience' },
+  { id: 'achievements', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 interface NavbarProps {
   onResumeClick: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
-export function Navbar({ onResumeClick }: NavbarProps) {
+export function Navbar({ onResumeClick, theme, onToggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useActiveSection(NAV_ITEMS.map((item) => item.id));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,41 +36,38 @@ export function Navbar({ onResumeClick }: NavbarProps) {
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <header
-      className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-        scrolled ? 'pt-3 px-3 sm:px-6' : 'pt-4 px-4 sm:px-8'
-      }`}
-    >
+    <header className="fixed top-0 right-0 left-0 z-40 px-4 pt-4 sm:px-6">
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
+        className={`mx-auto flex max-w-5xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 sm:px-4 ${
           scrolled
-            ? 'border border-white/10 bg-[#08090B]/80 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-            : 'border border-transparent bg-transparent'
+            ? 'border-[var(--border-strong)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-[var(--card-shadow)]'
+            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 backdrop-blur-md shadow-sm'
         }`}
       >
+        {/* Left Avatar / Monogram */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-2.5 font-display text-base font-bold tracking-wider text-[#F5F5F5] sm:text-lg"
+          className="flex items-center gap-2.5 pl-1"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#15181E] font-mono text-xs text-[#C5FF4A] transition group-hover:border-[#C5FF4A]/50">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-pill)] font-display text-xs font-bold text-[var(--accent-pill-text)]">
             {personalData.initials}
           </span>
-          <span>{personalData.shortName}</span>
+          <span className="hidden font-display text-sm font-bold tracking-tight text-[var(--text-ink)] sm:inline">
+            Deva Sree<span className="text-[var(--text-muted)]">.</span>
+          </span>
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        {/* Center Links (Ref 3 Floating Pill Style) */}
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -79,15 +78,17 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative z-10 block rounded-lg px-3.5 py-2 text-xs font-medium tracking-wide uppercase transition-colors ${
-                    isActive ? 'text-[#08090B]' : 'text-[#9298A3] hover:text-[#F5F5F5]'
+                  className={`relative z-10 block rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? 'text-[var(--accent-pill-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[#C5FF4A]"
+                      layoutId="nav-pill-active"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-[var(--accent-pill)]"
                     />
                   )}
                   {item.label}
@@ -97,11 +98,21 @@ export function Navbar({ onResumeClick }: NavbarProps) {
           })}
         </ul>
 
-        <div className="flex items-center gap-2.5">
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)] transition hover:border-[var(--border-strong)] cursor-pointer"
+          >
+            {theme === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+          </button>
+
           <button
             type="button"
             onClick={onResumeClick}
-            className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#15181E] px-3.5 py-2 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#C5FF4A]/50 hover:text-[#C5FF4A] cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-pill)] px-4 py-2 text-xs font-semibold text-[var(--accent-pill-text)] transition hover:opacity-90 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Resume</span>
@@ -112,9 +123,9 @@ export function Navbar({ onResumeClick }: NavbarProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-[#15181E] text-[#F5F5F5] transition hover:border-[#C5FF4A]/50 lg:hidden cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)] lg:hidden cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </nav>
@@ -123,13 +134,13 @@ export function Navbar({ onResumeClick }: NavbarProps) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: EASE_PREMIUM }}
-            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/10 bg-[#101216]/95 p-4 backdrop-blur-xl shadow-2xl lg:hidden"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: EASE_PREMIUM }}
+            className="mx-auto mt-2 max-w-5xl rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-2xl lg:hidden"
           >
-            <ul className="flex flex-col gap-1">
+            <ul className="grid gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
@@ -140,10 +151,10 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition ${
+                      className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
                         isActive
-                          ? 'bg-[#C5FF4A] text-[#08090B] font-semibold'
-                          : 'text-[#9298A3] hover:bg-white/5 hover:text-[#F5F5F5]'
+                          ? 'bg-[var(--accent-pill)] text-[var(--accent-pill-text)] font-semibold'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-ink)]'
                       }`}
                     >
                       <span>{item.label}</span>
@@ -153,16 +164,16 @@ export function Navbar({ onResumeClick }: NavbarProps) {
                 );
               })}
             </ul>
-            <div className="mt-3 border-t border-white/10 pt-3">
+            <div className="mt-3 border-t border-[var(--border-hairline)] pt-3">
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   onResumeClick();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15181E] border border-white/12 px-4 py-3 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#C5FF4A]/50 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-pill)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-pill-text)] cursor-pointer"
               >
-                <Download className="h-4 w-4 text-[#C5FF4A]" />
+                <Download className="h-3.5 w-3.5" />
                 <span>Download Resume</span>
               </button>
             </div>

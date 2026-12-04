@@ -29,33 +29,33 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.28, ease: EASE_PREMIUM }}
+            transition={{ duration: 0.25, ease: EASE_PREMIUM }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#101216] p-6 sm:p-8 shadow-2xl"
+            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
               <div>
-                <div className="font-mono text-xs tracking-widest text-[#C5FF4A] uppercase">
-                  PROJECT {project.number} // {project.category}
+                <div className="font-mono text-xs tracking-widest text-[var(--text-muted)] uppercase">
+                  PROJECT {project.number} · {project.period}
                 </div>
-                <h3 id="case-study-title" className="mt-1.5 font-display text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
+                <h3 id="case-study-title" className="mt-1.5 font-serif-editorial text-3xl text-[var(--text-ink)] sm:text-4xl">
                   {project.title}
                 </h3>
-                <p className="text-sm text-[#9298A3]">{project.subtitle}</p>
+                <p className="text-sm text-[var(--text-muted)]">{project.subtitle}</p>
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="rounded-lg border border-white/10 bg-[#15181E] p-2 text-[#9298A3] transition hover:border-white/25 hover:text-[#F5F5F5] cursor-pointer"
+                className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-2 text-[var(--text-muted)] transition hover:text-[var(--text-ink)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -63,33 +63,33 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
             <div className="mt-6 space-y-6">
               <div>
-                <h4 className="font-mono text-xs tracking-wider text-[#9298A3] uppercase">Overview</h4>
-                <p className="mt-2 text-sm leading-relaxed text-[#F5F5F5] sm:text-base">
+                <h4 className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">Overview</h4>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-ink)] sm:text-base">
                   {project.description}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#15181E] p-4">
-                <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[#A78BFA] uppercase">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-4">
+                <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-[var(--text-ink)] uppercase">
                   <Layers className="h-3.5 w-3.5" />
                   <span>System Architecture</span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#9298A3]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                   {project.architecture}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-mono text-xs tracking-wider text-[#9298A3] uppercase">
-                  Key Engineering Highlights
+                <h4 className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">
+                  Key Highlights
                 </h4>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {project.highlights.map((highlight) => (
                     <li
                       key={highlight}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/8 bg-[#15181E] p-3 text-xs text-[#F5F5F5]"
+                      className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] p-3 text-xs text-[var(--text-ink)]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C5FF4A]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-ink)]" />
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -97,12 +97,12 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </div>
 
               <div>
-                <h4 className="font-mono text-xs tracking-wider text-[#9298A3] uppercase">Tech Stack</h4>
+                <h4 className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">Tech Stack</h4>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-white/10 bg-[#15181E] px-3 py-1 font-mono text-xs text-[#C5FF4A]"
+                      className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-3 py-1 font-mono text-xs text-[var(--text-ink)]"
                     >
                       {tech}
                     </span>
@@ -110,22 +110,17 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
-                {project.githubUrl ? (
+              <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5">
+                {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#15181E] px-4 py-2.5 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#C5FF4A]/50"
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-pill)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-pill-text)] transition hover:opacity-90"
                   >
                     <Github className="h-4 w-4" />
-                    <span>View Repository</span>
+                    <span>View on GitHub</span>
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/8 bg-[#15181E]/60 px-4 py-2.5 text-xs text-[#9298A3]">
-                    <Github className="h-4 w-4" />
-                    <span>GitHub URL configurable in projects.ts</span>
-                  </span>
                 )}
 
                 {project.liveUrl && (
@@ -133,7 +128,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#C5FF4A] px-4 py-2.5 text-xs font-semibold text-[#08090B] transition hover:bg-[#d5ff73]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-2.5 text-xs font-semibold text-[var(--text-ink)] transition hover:bg-[var(--bg-muted)]"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Live Demo</span>

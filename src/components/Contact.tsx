@@ -11,7 +11,7 @@ interface FormState {
   email: string;
   subject: string;
   message: string;
-  honeypot: string; // Spam protection
+  honeypot: string;
 }
 
 interface FormErrors {
@@ -61,7 +61,6 @@ export function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Honeypot spam check: silently ignore bots without faking success
     if (form.honeypot.trim() !== '') {
       setStatus({ type: 'error', text: 'Submission blocked by spam protection.' });
       return;
@@ -87,13 +86,8 @@ export function Contact() {
             message: form.message.trim(),
           }),
         });
-        if (!res.ok) {
-          throw new Error(`Request failed with status ${res.status}`);
-        }
-        setStatus({
-          type: 'success',
-          text: 'Your message has been delivered. Thank you for reaching out!',
-        });
+        if (!res.ok) throw new Error(`Status ${res.status}`);
+        setStatus({ type: 'success', text: 'Your message has been delivered. Thank you!' });
         setForm({ name: '', email: '', subject: '', message: '', honeypot: '' });
       } catch {
         setStatus({
@@ -104,7 +98,6 @@ export function Contact() {
       return;
     }
 
-    // No backend endpoint configured: open pre-filled mailto honestly instead of faking submission
     const mailtoSubject = encodeURIComponent(form.subject.trim());
     const mailtoBody = encodeURIComponent(
       `Hi Deva Sree,\n\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
@@ -117,12 +110,13 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative border-t border-white/6 bg-[#101216]/60 py-20 sm:py-28">
+    <section id="contact" className="relative border-t border-[var(--border-hairline)] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="07 / Contact"
-          heading="HAVE AN IDEA? LET'S BUILD IT."
-          description="I'm always interested in connecting with people, exploring opportunities and building meaningful digital products."
+          heading="Have an idea?"
+          italicWord="Let's build it."
+          description="Open to full-stack internships, software developer roles, and collaborative digital products."
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -136,80 +130,60 @@ export function Contact() {
           >
             <a
               href={`mailto:${personalData.email}`}
-              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#15181E] p-5 transition hover:border-[#C5FF4A]/40"
+              className="flex items-center gap-4 rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--border-strong)] shadow-sm"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#101216] text-[#C5FF4A]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)]">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#9298A3]">Email</div>
-                <div className="truncate text-sm font-semibold text-[#F5F5F5]">{personalData.email}</div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Email</div>
+                <div className="truncate text-sm font-semibold text-[var(--text-ink)]">{personalData.email}</div>
               </div>
             </a>
 
             <a
               href={`tel:${personalData.phone.replace(/\s+/g, '')}`}
-              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#15181E] p-5 transition hover:border-[#C5FF4A]/40"
+              className="flex items-center gap-4 rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--border-strong)] shadow-sm"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#101216] text-[#C5FF4A]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)]">
                 <Phone className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#9298A3]">Phone</div>
-                <div className="text-sm font-semibold text-[#F5F5F5]">{personalData.phone}</div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Phone</div>
+                <div className="text-sm font-semibold text-[var(--text-ink)]">{personalData.phone}</div>
               </div>
             </a>
 
-            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#15181E] p-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#101216] text-[#A78BFA]">
+            <div className="flex items-center gap-4 rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-sm">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)]">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[#9298A3]">Location</div>
-                <div className="text-sm font-semibold text-[#F5F5F5]">{personalData.location}</div>
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Location</div>
+                <div className="text-sm font-semibold text-[var(--text-ink)]">{personalData.location}</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2">
-              {personalData.socials.github.isConfigured && personalData.socials.github.url ? (
-                <a
-                  href={personalData.socials.github.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181E] py-3.5 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#C5FF4A]/50 hover:text-[#C5FF4A]"
-                >
-                  <Github className="h-4 w-4" />
-                  <span>GitHub</span>
-                </a>
-              ) : (
-                <div
-                  title={`Set socials.github.url in src/data/personal.ts (${personalData.socials.github.placeholder})`}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/8 bg-[#15181E]/50 py-3.5 text-xs text-[#9298A3]"
-                >
-                  <Github className="h-4 w-4" />
-                  <span>GitHub (URL Pending)</span>
-                </div>
-              )}
+              <a
+                href={personalData.socials.github.url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-3.5 text-xs font-semibold text-[var(--text-ink)] transition hover:border-[var(--border-strong)] shadow-sm"
+              >
+                <Github className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
 
-              {personalData.socials.linkedin.isConfigured && personalData.socials.linkedin.url ? (
-                <a
-                  href={personalData.socials.linkedin.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#15181E] py-3.5 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#C5FF4A]/50 hover:text-[#C5FF4A]"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  <span>LinkedIn</span>
-                </a>
-              ) : (
-                <div
-                  title={`Set socials.linkedin.url in src/data/personal.ts (${personalData.socials.linkedin.placeholder})`}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/8 bg-[#15181E]/50 py-3.5 text-xs text-[#9298A3]"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  <span>LinkedIn (URL Pending)</span>
-                </div>
-              )}
+              <a
+                href={personalData.socials.linkedin.url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-3.5 text-xs font-semibold text-[var(--text-ink)] transition hover:border-[var(--border-strong)] shadow-sm"
+              >
+                <Linkedin className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </motion.div>
 
@@ -220,10 +194,9 @@ export function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#15181E] p-6 sm:p-8"
+            className="lg:col-span-7 rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-sm"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              {/* Honeypot field for spam protection */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="website">Website</label>
                 <input
@@ -239,7 +212,7 @@ export function Contact() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[#9298A3]">
+                  <label htmlFor="contact-name" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                     Name
                   </label>
                   <input
@@ -252,17 +225,17 @@ export function Contact() {
                     placeholder="Your full name"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    className="w-full rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 text-sm text-[#F5F5F5] placeholder-[#9298A3]/50 transition focus:border-[#C5FF4A] focus:outline-none"
+                    className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder-[var(--text-muted)]/60 transition focus:border-[var(--border-strong)] focus:outline-none"
                   />
                   {errors.name && (
-                    <p id="contact-name-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="contact-name-error" className="mt-1.5 text-xs text-red-500">
                       {errors.name}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[#9298A3]">
+                  <label htmlFor="contact-email" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                     Email
                   </label>
                   <input
@@ -275,10 +248,10 @@ export function Contact() {
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    className="w-full rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 text-sm text-[#F5F5F5] placeholder-[#9298A3]/50 transition focus:border-[#C5FF4A] focus:outline-none"
+                    className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder-[var(--text-muted)]/60 transition focus:border-[var(--border-strong)] focus:outline-none"
                   />
                   {errors.email && (
-                    <p id="contact-email-error" className="mt-1.5 text-xs text-red-400">
+                    <p id="contact-email-error" className="mt-1.5 text-xs text-red-500">
                       {errors.email}
                     </p>
                   )}
@@ -286,7 +259,7 @@ export function Contact() {
               </div>
 
               <div>
-                <label htmlFor="contact-subject" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[#9298A3]">
+                <label htmlFor="contact-subject" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                   Subject
                 </label>
                 <input
@@ -296,20 +269,20 @@ export function Contact() {
                   required
                   value={form.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                  placeholder="Project collaboration, role, or inquiry"
+                  placeholder="Internship, project collaboration, or inquiry"
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                  className="w-full rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 text-sm text-[#F5F5F5] placeholder-[#9298A3]/50 transition focus:border-[#C5FF4A] focus:outline-none"
+                  className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder-[var(--text-muted)]/60 transition focus:border-[var(--border-strong)] focus:outline-none"
                 />
                 {errors.subject && (
-                  <p id="contact-subject-error" className="mt-1.5 text-xs text-red-400">
+                  <p id="contact-subject-error" className="mt-1.5 text-xs text-red-500">
                     {errors.subject}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[#9298A3]">
+                <label htmlFor="contact-message" className="mb-2 block font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
                   Message
                 </label>
                 <textarea
@@ -322,10 +295,10 @@ export function Contact() {
                   placeholder="Tell me about what you're building or how we can work together..."
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  className="w-full resize-y rounded-xl border border-white/10 bg-[#08090B] px-4 py-3 text-sm text-[#F5F5F5] placeholder-[#9298A3]/50 transition focus:border-[#C5FF4A] focus:outline-none"
+                  className="w-full resize-y rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder-[var(--text-muted)]/60 transition focus:border-[var(--border-strong)] focus:outline-none"
                 />
                 {errors.message && (
-                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-400">
+                  <p id="contact-message-error" className="mt-1.5 text-xs text-red-500">
                     {errors.message}
                   </p>
                 )}
@@ -334,16 +307,14 @@ export function Contact() {
               {status.type !== 'idle' && status.type !== 'submitting' && (
                 <div
                   role="status"
-                  className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-xs ${
-                    status.type === 'success'
-                      ? 'border-[#C5FF4A]/40 bg-[#C5FF4A]/10 text-[#C5FF4A]'
-                      : status.type === 'info'
-                      ? 'border-[#A78BFA]/40 bg-[#A78BFA]/10 text-[#F5F5F5]'
-                      : 'border-red-500/40 bg-red-500/10 text-red-300'
+                  className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-xs ${
+                    status.type === 'error'
+                      ? 'border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-300'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-muted)] text-[var(--text-ink)]'
                   }`}
                 >
                   {status.type === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />}
-                  {status.type === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A78BFA]" />}
+                  {status.type === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0" />}
                   {status.type === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />}
                   <span>{status.text}</span>
                 </div>
@@ -353,15 +324,15 @@ export function Contact() {
                 <MagneticButton
                   type="submit"
                   disabled={status.type === 'submitting'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#C5FF4A] px-6 py-3.5 text-sm font-semibold text-[#08090B] transition hover:bg-[#d5ff73] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-pill)] px-6 py-3.5 text-sm font-semibold text-[var(--accent-pill-text)] transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                   <span>{status.type === 'submitting' ? 'Sending...' : 'Send Message'}</span>
                 </MagneticButton>
 
                 {!personalData.contactEndpoint && (
-                  <span className="font-mono text-[11px] text-[#9298A3]">
-                    Opens email client directly (no fake backend)
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    Opens email client directly
                   </span>
                 )}
               </div>

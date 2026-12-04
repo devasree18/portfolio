@@ -14,12 +14,13 @@ const CATEGORY_ICONS = {
 
 export function Skills() {
   return (
-    <section id="skills" className="relative border-t border-white/6 py-20 sm:py-28">
+    <section id="skills" className="relative border-t border-[var(--border-hairline)] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="02 / Technical Stack"
-          heading="TOOLS & TECHNOLOGIES."
-          description="Core languages, frameworks, databases, and workflow tools I use to architect and ship full-stack software."
+          heading="Tools &"
+          italicWord="Technologies."
+          description="Languages, frameworks, databases, and deployment tools I use across full-stack and analytics projects."
         />
 
         <motion.div
@@ -35,28 +36,22 @@ export function Skills() {
               <motion.article
                 key={category.id}
                 variants={staggerItem}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/8 bg-[#15181E] p-6 transition duration-300 hover:border-[#C5FF4A]/40"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition duration-300 hover:border-[var(--border-strong)] hover:-translate-y-1 shadow-sm"
               >
-                {/* Top animated accent line */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-0 bg-[#C5FF4A] transition-transform duration-300 group-hover:scale-x-100"
-                />
-
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-widest text-[#9298A3]">
+                    <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)]">
                       {category.code}
                     </span>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#101216] text-[#C5FF4A] transition group-hover:border-[#C5FF4A]/40">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-muted)] text-[var(--text-ink)] transition group-hover:bg-[var(--accent-pill)] group-hover:text-[var(--accent-pill-text)]">
                       <Icon className="h-4 w-4" />
                     </div>
                   </div>
 
-                  <h3 className="mt-4 font-display text-xl font-bold text-[#F5F5F5]">
+                  <h3 className="mt-4 font-display text-xl font-bold text-[var(--text-ink)]">
                     {category.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#9298A3] leading-relaxed">
+                  <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
                     {category.description}
                   </p>
                 </div>
@@ -65,7 +60,7 @@ export function Skills() {
                   {category.items.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-lg border border-white/10 bg-[#101216] px-3 py-1.5 font-mono text-xs text-[#F5F5F5] transition group-hover:border-white/20 hover:!border-[#C5FF4A] hover:text-[#C5FF4A]"
+                      className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-muted)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-ink)] transition hover:border-[var(--border-strong)]"
                     >
                       {skill}
                     </li>
